@@ -30,6 +30,7 @@ public class User {
     private double height;
     private String gender;
     private Long phoneNumber;
+    private String imageUrl;
 
 
     @Enumerated(EnumType.STRING)
@@ -53,6 +54,10 @@ public class User {
     @JsonIgnore
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL)
     private List<Sleep> sleeps = new ArrayList<>();
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "user",cascade = CascadeType.ALL)
+    private List<MedicationLog> medicationLogs = new ArrayList<>();
 
     @JsonIgnore
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL)

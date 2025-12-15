@@ -13,6 +13,13 @@ import java.time.LocalDate;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Table(
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        columnNames = {"user_id", "medicine_id", "date"}
+                )
+        }
+)
 public class MedicationLog {
 
     @Id
@@ -25,4 +32,6 @@ public class MedicationLog {
     @ManyToOne
     private Medicine medicine;
 
+    @ManyToOne
+    private User user;
 }
