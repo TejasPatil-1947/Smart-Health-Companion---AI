@@ -21,7 +21,8 @@ public class Vital {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String type; // bp, sugar, hr, weight, ecg
+    @Enumerated(EnumType.STRING)
+    private VitalType type; // bp, sugar, hr, weight, ecg
     private double value1;
     private double value2;
     private LocalDateTime time;

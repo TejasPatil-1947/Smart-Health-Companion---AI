@@ -45,11 +45,14 @@ public class MedicineServiceImpl implements MedicineService {
 
     @Override
     public List<Medicine> getMedicinesByUser(Long userId) {
-        return medicineRepository.findByUserId(userId);
+        List<Medicine> byUserId = medicineRepository.findByUserId(userId);
+        System.out.println(byUserId);
+        return byUserId;
     }
 
     @Override
-    public void deleteMedicine(Long medicineId) {
+    public void deleteMedicine(Long medicineId,Long userId) {
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserIdNotFoundException("user with id not found " + userId));
         Medicine medicine = medicineRepository.findById(medicineId).orElseThrow(() -> new RuntimeException("Medicine with id not found " + medicineId));
         medicineRepository.delete(medicine);
     }

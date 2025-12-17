@@ -1,22 +1,33 @@
 package com.Tracker.Services;
 
 import com.Tracker.Entity.Vital;
+import com.Tracker.Entity.VitalType;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface VitalService {
 
 
+    Vital addVital(Long userId, VitalType type, double value1, double value2);
 
-    Vital addVital(Long userId, Vital vital);
+    // GET ALL
+    List<Vital> getAllVitals(Long userId);
 
-    Vital updateVital(Long vitalId, Vital vital);
+    // GET BY TYPE
+    List<Vital> getVitalsByType(Long userId, VitalType type);
 
-    Vital getVitalById(Long vitalId);
+    // GET LATEST (Dashboard)
+    Vital getLatestVital(Long userId, VitalType type);
 
-    List<Vital> getVitalsByUser(Long userId);
+    // GET BETWEEN DATES (Charts)
+    List<Vital> getVitalsBetweenDates(
+            Long userId,
+            VitalType type,
+            LocalDateTime start,
+            LocalDateTime end
+    );
 
-    List<Vital> getVitalsByUserAndType(Long userId, String type);
-
-    void deleteVital(Long vitalId);
+    // DELETE
+    void deleteVital(Long vitalId,Long userId);
 }

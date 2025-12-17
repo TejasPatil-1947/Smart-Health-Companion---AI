@@ -1,10 +1,8 @@
 package com.Tracker.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +12,7 @@ import java.util.List;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
 public class Medicine {
 
     @Id
@@ -29,6 +28,7 @@ public class Medicine {
     @ManyToOne
     private User user;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "medicine", cascade = CascadeType.ALL)
     private List<MedicationLog> medicationLog = new ArrayList<>();
 }

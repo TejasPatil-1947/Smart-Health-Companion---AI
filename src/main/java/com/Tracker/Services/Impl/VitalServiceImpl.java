@@ -2,6 +2,7 @@ package com.Tracker.Services.Impl;
 
 import com.Tracker.Entity.User;
 import com.Tracker.Entity.Vital;
+import com.Tracker.Entity.VitalType;
 import com.Tracker.Exception.UserIdNotFoundException;
 import com.Tracker.Exception.VitalWithIdNotFoundException;
 import com.Tracker.Repository.UserRepository;
@@ -10,6 +11,7 @@ import com.Tracker.Services.VitalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -21,41 +23,49 @@ public class VitalServiceImpl implements VitalService {
     @Autowired
     private UserRepository userRepository;
 
+
     @Override
-    public Vital addVital(Long userId, Vital vital) {
+    public Vital addVital(Long userId, VitalType type, double value1, double value2) {
         User user = userRepository.findById(userId).orElseThrow(() -> new UserIdNotFoundException("User with id not found " + userId));
-        vital.setId(userId);
+
+        Vital vital = new Vital();
+        vital.setType(type);
+        vital.setValue1(value1);
+        vital.setValue2(value2);
+        vital.setTime(LocalDateTime.now());
+        vital.setUser(user);
+
         return vitalRepository.save(vital);
     }
 
     @Override
-    public Vital updateVital(Long vitalId, Vital vital) {
-        Vital vital1 = vitalRepository.findById(vitalId).orElseThrow(() -> new VitalWithIdNotFoundException("Vital with id not found " + vitalId));
-        vital1.setTime(vital.getTime());
-        vital1.setType(vital.getType());
-        vital1.setValue2(vital.getValue2());
-        vital1.setValue1(vital.getValue1());
-        return vitalRepository.save(vital1);
-    }
-
-    @Override
-    public Vital getVitalById(Long vitalId) {
-         return vitalRepository.findById(vitalId).orElseThrow(() -> new VitalWithIdNotFoundException("Vital with id not found " + vitalId));
-    }
-
-    @Override
-    public List<Vital> getVitalsByUser(Long userId) {
+    public List<Vital> getAllVitals(Long userId) {
         return vitalRepository.findByUserId(userId);
     }
 
     @Override
-    public List<Vital> getVitalsByUserAndType(Long userId, String type) {
+    public List<Vital> getVitalsByType(Long userId, VitalType type) {
         return vitalRepository.findByUserIdAndType(userId,type);
     }
 
     @Override
-    public void deleteVital(Long vitalId) {
-        Vital vital = vitalRepository.findById(vitalId).orElseThrow(() -> new VitalWithIdNotFoundException("Vital with id not found " + vitalId));
-        vitalRepository.delete(vital);
+    public Vital getLatestVital(Long userId,VitalType vitalType) {
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserIdNotFoundException("User with id not found " + userId));
+        return vitalRepository.findTopByUserIdAndTypeOrderByTimeDesc(userId,vitalType)
+                .orElseThrow(() -> new VitalWithIdNotFoundException("Vital not found "))
+                ;
     }
+
+    @Override
+    public List<Vital> getVitalsBetweenDates(Long userId, VitalType type, LocalDateTime start, LocalDateTime end) {
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserIdNotFoundException("User with id not found " + userId));
+        return vitalRepository.findByUserIdAndTypeAndTimeBetween(userId,type,start,end);
+    }
+
+    @Override
+    public void deleteVital(Long vitalId,Long userId) {
+        User user = userRepository.findById(userId).orElseThrow(() -> new UserIdNotFoundException("User with id not found " + userId));
+        vitalRepository.deleteById(vitalId);
+    }
+
 }

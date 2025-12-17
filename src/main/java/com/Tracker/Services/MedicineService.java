@@ -14,5 +14,5 @@ public interface MedicineService {
 
     List<Medicine> getMedicinesByUser(Long userId);
 
-    void deleteMedicine(Long medicineId);
+    void deleteMedicine(Long medicineId,Long userId);
 }

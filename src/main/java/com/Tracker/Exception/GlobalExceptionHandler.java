@@ -47,6 +47,16 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(apiError,HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(LogNotFoundException.class)
+    public ResponseEntity<ApiError> handleLogNotFound(LogNotFoundException  e){
+        ApiError apiError = new ApiError(
+                HttpStatus.NOT_FOUND.value(), e.getMessage()
+        );
+        return new ResponseEntity<>(apiError,HttpStatus.NOT_FOUND);
+    }
+
+
+
 
 
 

@@ -23,6 +23,7 @@ public interface MedicationLogService {
     // Get logs within a date range
     List<MedicationLog> getLogsBetweenDates(
             Long userId,
+            Long medicineId,
             LocalDate startDate,
             LocalDate endDate
     );
