@@ -26,9 +26,9 @@ public class MedicineController {
     }
 
 
-    @PostMapping("/updateMedicine/{userId}")
-    public ResponseEntity<Medicine> updateMedicine(@PathVariable Long userId, @RequestBody Medicine medicine){
-        return new ResponseEntity<>(medicineService.updateMedicine(userId,medicine), HttpStatus.OK);
+    @PutMapping("/updateMedicine/{medicineId}")
+    public ResponseEntity<Medicine> updateMedicine(@PathVariable Long medicineId, @RequestBody Medicine medicine){
+        return new ResponseEntity<>(medicineService.updateMedicine(medicineId,medicine), HttpStatus.OK);
     }
 
     @GetMapping("/getMedicineByMedicineId/{medicineId}")
@@ -42,7 +42,7 @@ public class MedicineController {
     }
 
 
-    @GetMapping("/getMedicine/{userId}/{medicineId}")
+    @DeleteMapping("/deleteMedicine/{userId}/{medicineId}")
     public ResponseEntity<?> getMedicinesByUser(@PathVariable Long userId,@PathVariable Long medicineId){
         medicineService.deleteMedicine(medicineId,userId);
         return new ResponseEntity<>("Medicine deleted successfully", HttpStatus.OK);

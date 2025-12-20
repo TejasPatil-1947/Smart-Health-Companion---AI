@@ -16,5 +16,4 @@ public class UserDto {
     private double height;
     private String gender;
     private Long phoneNumber;
-    private String imageUrl;
 }

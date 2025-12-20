@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class Medicine {
 
     private String name;
     private String dose;
-    private String time;
+    private LocalTime time;
     private String note;
 
     @ManyToOne

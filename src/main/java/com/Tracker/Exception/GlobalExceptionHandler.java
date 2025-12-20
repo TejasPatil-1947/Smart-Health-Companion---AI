@@ -56,6 +56,40 @@ public class GlobalExceptionHandler {
     }
 
 
+    @ExceptionHandler(SleepNotFoundException.class)
+    public ResponseEntity<ApiError> handleSleepNotFoundException(SleepNotFoundException  e){
+        ApiError apiError = new ApiError(
+                HttpStatus.NOT_FOUND.value(), e.getMessage()
+        );
+        return new ResponseEntity<>(apiError,HttpStatus.NOT_FOUND);
+    }
+
+
+    @ExceptionHandler(AlertNotFoundException.class)
+    public ResponseEntity<ApiError> handleAlertNotFoundException(AlertNotFoundException  e){
+        ApiError apiError = new ApiError(
+                HttpStatus.NOT_FOUND.value(), e.getMessage()
+        );
+        return new ResponseEntity<>(apiError,HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(ImageUploadException.class)
+    public ResponseEntity<ApiError> handleImageUploadException(ImageUploadException  e){
+        ApiError apiError = new ApiError(
+                HttpStatus.INTERNAL_SERVER_ERROR.value(), e.getMessage()
+        );
+        return new ResponseEntity<>(apiError,HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(EmailException.class)
+    public ResponseEntity<ApiError> handleEmailException(EmailException  e){
+        ApiError apiError = new ApiError(
+                HttpStatus.INTERNAL_SERVER_ERROR.value(), e.getMessage()
+        );
+        return new ResponseEntity<>(apiError,HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+
 
 
 
